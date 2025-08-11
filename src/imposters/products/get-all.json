@@ -1,0 +1,27 @@
+{
+    "stubs": [
+        {
+            "predicates": [
+                {
+                    "and": [
+                        {
+                            "equals": {
+                                "method": "GET"
+                            }
+                        },
+                        {
+                            "equals": {
+                                "path": "/products"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "responses": [
+                {
+                    "inject": "function (request, state, logger) { var fs = require('fs');  var response = fs.readFileSync('./src/responses/products/get-all.json'); return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: response.toString() }; }"
+                }
+            ]
+        }
+    ]
+}
